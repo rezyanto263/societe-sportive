@@ -1,6 +1,6 @@
 import 'server-only';
-import { betterAuth } from 'better-auth';
-import { admin, phoneNumber } from 'better-auth/plugins';
+import { APIError, betterAuth } from 'better-auth';
+import { admin, customSession, phoneNumber } from 'better-auth/plugins';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import db from '@/core/database';
 import * as schema from '@/core/database/schema';
@@ -27,6 +27,24 @@ export const auth = betterAuth({
   },
 
   plugins: [
+    customSession(async ({ user, session }) => {
+      const userData = await db.query.users.findFirst({
+        with: { avatar: true },
+        where: { id: { eq: user.id } },
+      });
+
+      if (!userData) throw new APIError('UNAUTHORIZED');
+
+      return {
+        user: {
+          ...user,
+          ...userData,
+          avatar: userData.avatar ?? null,
+        },
+        session,
+      };
+    }),
+
     admin({ ac, roles: { player, organizer }, defaultRole: 'player' }),
 
     phoneNumber({
@@ -55,7 +73,15 @@ export const auth = betterAuth({
         type: 'string',
         required: false,
       },
+      role: {
+        type: 'string',
+        required: true,
+      },
       gender: {
+        type: 'string',
+        required: true,
+      },
+      avatarId: {
         type: 'string',
         required: false,
       },

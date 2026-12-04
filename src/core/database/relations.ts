@@ -3,6 +3,10 @@ import * as schema from '@/core/database/schema';
 
 export const relations = defineRelations(schema, (r) => ({
   users: {
+    avatar: r.one.medias({
+      from: r.users.avatarId,
+      to: r.medias.id,
+    }),
     sessions: r.many.sessions(),
     accounts: r.many.accounts(),
   },
