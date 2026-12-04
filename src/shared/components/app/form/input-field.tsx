@@ -20,7 +20,8 @@ import { TagsInput } from '@/shared/components/app/form/tags-input';
 import { Textarea } from '@/shared/components/ui/textarea';
 import { Checkbox } from '@/shared/components/ui/checkbox';
 
-import { AlertCircleIcon, InfoIcon, MarsIcon, VenusIcon } from 'lucide-react';
+import { AlertCircleIcon, InfoIcon } from 'lucide-react';
+import GenderIcon from '@/shared/components/app/icon/gender';
 
 import type { ComponentProps } from 'react';
 
@@ -223,7 +224,7 @@ function InputComponent<T extends FieldValues, N extends FieldPath<T>>(
           <FieldLabel htmlFor="male" className="cursor-pointer">
             <Field orientation="horizontal" data-invalid={invalid}>
               <FieldTitle>
-                <MarsIcon className="text-sky-800" />
+                <GenderIcon gender="male" className="text-sky-800" />
                 Laki-laki
               </FieldTitle>
 
@@ -234,7 +235,7 @@ function InputComponent<T extends FieldValues, N extends FieldPath<T>>(
           <FieldLabel htmlFor="female" className="cursor-pointer">
             <Field orientation="horizontal" data-invalid={invalid}>
               <FieldTitle>
-                <VenusIcon className="text-pink-800" />
+                <GenderIcon gender="female" className="text-pink-800" />
                 Perempuan
               </FieldTitle>
 

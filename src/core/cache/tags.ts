@@ -1,5 +1,5 @@
 export const cacheTags = {
-  members: { list: 'members:list' },
+  members: { list: 'members:list', stats: 'members:stats' },
   sports: { list: 'sports:list' },
   venues: {
     stats: 'venues:stats',
